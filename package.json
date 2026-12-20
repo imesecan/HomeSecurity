@@ -1,0 +1,22 @@
+{
+  "name": "homesecu",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local home security camera viewer",
+  "scripts": {
+    "start": "pm2 start ecosystem.config.cjs",
+    "start:foreground": "node --env-file=.env backend/server.js",
+    "restart": "pm2 restart homesecu-viewer --update-env",
+    "stop": "pm2 stop homesecu-viewer",
+    "logs": "pm2 logs homesecu-viewer",
+    "status": "pm2 status homesecu-viewer",
+    "check": "node --check backend/server.js && node --check scripts/hash-password.js",
+    "hash-password": "node scripts/hash-password.js"
+  },
+  "engines": {
+    "node": ">=20.6"
+  },
+  "dependencies": {
+    "pm2": "^7.0.3"
+  }
+}

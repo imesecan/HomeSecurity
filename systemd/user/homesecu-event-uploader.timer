@@ -1,0 +1,11 @@
+[Unit]
+Description=Upload home security events every minute
+
+[Timer]
+OnCalendar=*:0/1
+Persistent=true
+RandomizedDelaySec=30s
+Unit=homesecu-event-uploader.service
+
+[Install]
+WantedBy=timers.target

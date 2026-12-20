@@ -1,0 +1,18 @@
+.env
+*notes.txt
+/keys/
+node_modules/
+.venv-detector/
+__pycache__/
+*.pt
+*_openvino_model/
+/config/mediamtx.yml
+
+# Local video and event artifacts
+recordings/
+events/
+uploaded-events/
+*.mp4
+/auto.crt
+/auto.key
+*.DS_Store

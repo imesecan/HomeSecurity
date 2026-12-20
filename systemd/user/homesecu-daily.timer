@@ -1,0 +1,11 @@
+[Unit]
+Description=Run home security maintenance daily
+
+[Timer]
+OnCalendar=daily
+Persistent=true
+RandomizedDelaySec=15m
+Unit=homesecu-daily.service
+
+[Install]
+WantedBy=timers.target

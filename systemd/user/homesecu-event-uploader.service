@@ -1,0 +1,13 @@
+[Unit]
+Description=Upload home security events to remote storage
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/homesecu
+EnvironmentFile=%h/homesecu/.env
+ExecStart=%h/homesecu/scripts/upload-events.sh
+NoNewPrivileges=true
+PrivateTmp=true
+UMask=0077

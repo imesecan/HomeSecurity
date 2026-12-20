@@ -1,0 +1,36 @@
+# Assumptions for this example:
+# - Ubuntu server and four cameras on a private 192.168.1.0/24 LAN.
+# - The server uses 192.168.1.100; cameras use reserved addresses .201-.204.
+# - Cameras provide H.264 main streams (suggested starting point: 1080p/15 fps,
+#   about 2 Mbps each) and optional lower-bitrate substreams for detection.
+# - Replace paths, credentials, IPs, ports, and stream URLs for your hardware.
+# Copy this file to mediamtx.yml and replace placeholders locally.
+# Never commit the completed mediamtx.yml; RTSP URLs contain credentials.
+
+logLevel: info
+rtspTransports: [tcp]
+
+paths:
+  camera-01:
+    source: 'rtsp://CAMERA_USER:CAMERA_PASSWORD@192.168.1.201:554/STREAM_PATH'
+    sourceOnDemand: true
+    rtspTransport: tcp
+
+  camera-02:
+    source: 'rtsp://CAMERA_USER:CAMERA_PASSWORD@192.168.1.202:554/STREAM_PATH'
+    sourceOnDemand: true
+    rtspTransport: tcp
+
+  camera-03:
+    source: 'rtsp://CAMERA_USER:CAMERA_PASSWORD@192.168.1.203:554/STREAM_PATH'
+    sourceOnDemand: true
+    rtspTransport: tcp
+
+  camera-04:
+    source: 'rtsp://CAMERA_USER:CAMERA_PASSWORD@192.168.1.204:554/STREAM_PATH'
+    sourceOnDemand: true
+    rtspTransport: tcp
+
+  # Add further cameras using the same structure and reserved IP addresses.
+
+  all_others:

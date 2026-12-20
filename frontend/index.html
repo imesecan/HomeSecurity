@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Home Cameras</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header>
+        <div>
+          <p class="eyebrow">Live security</p>
+          <h1>Home cameras</h1>
+        </div>
+        <div class="header-actions">
+          <div class="status"><span aria-hidden="true"></span> Live</div>
+          <div id="recording-status" class="status recording-status"><span aria-hidden="true"></span> Checking recording…</div>
+          <form method="post" action="/logout"><button class="logout" type="submit">Sign out</button></form>
+        </div>
+      </header>
+
+      <section class="viewer" aria-label="Live camera viewer">
+        <iframe id="stream" title="Live camera stream" allow="autoplay; fullscreen" allowfullscreen></iframe>
+        <div id="empty" class="empty" hidden>No cameras are configured.</div>
+      </section>
+
+      <section class="controls">
+        <label for="camera">Choose a camera</label>
+        <select id="camera" disabled></select>
+        <button id="reload" type="button">Reconnect</button>
+        <button id="stop-recording" type="button">Stop Recording</button>
+        <button id="stop-all-recording" type="button">Stop All</button>
+      </section>
+
+      <p id="message" class="message" role="status">Loading cameras…</p>
+
+      <section class="ptz" aria-label="Camera movement controls">
+        <button type="button" data-ptz="up">▲</button>
+        <div><button type="button" data-ptz="left">◀</button><button type="button" data-ptz="stop">■</button><button type="button" data-ptz="right">▶</button></div>
+        <button type="button" data-ptz="down">▼</button>
+        <div><button type="button" data-ptz="zoomIn">Zoom +</button><button type="button" data-ptz="zoomOut">Zoom −</button></div>
+        <button id="ptz-scan" type="button">Start Scan</button>
+        <span id="ptz-message" role="status"></span>
+      </section>
+
+      <section class="events-section" aria-labelledby="events-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Object detection</p>
+            <h2 id="events-heading">Recent events</h2>
+          </div>
+          <div class="events-actions">
+            <label for="event-limit">Show</label>
+            <select id="event-limit">
+              <option value="5" selected>5 events</option>
+              <option value="10">10 events</option>
+              <option value="25">25 events</option>
+              <option value="50">50 events</option>
+            </select>
+            <button id="refresh-events" type="button">Refresh</button>
+          </div>
+        </div>
+        <div id="events" class="events-grid"></div>
+        <p id="events-message" class="message" role="status">Loading detection events…</p>
+      </section>
+    </main>
+    <script src="/app.js" defer></script>
+  </body>
+</html>

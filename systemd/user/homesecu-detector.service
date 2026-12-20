@@ -1,0 +1,19 @@
+[Unit]
+Description=Home security YOLO object detector
+Wants=network-online.target mediamtx.service
+After=network-online.target mediamtx.service
+
+[Service]
+Type=simple
+WorkingDirectory=%h/homesecu
+EnvironmentFile=%h/homesecu/.env
+Environment=PYTHONUNBUFFERED=1
+Environment=MPLCONFIGDIR=/tmp/homesecu-matplotlib
+ExecStart=%h/homesecu/.venv-detector/bin/python %h/homesecu/detector/detect.py
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=default.target

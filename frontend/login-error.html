@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sign in · Home Cameras</title>
+    <link rel="stylesheet" href="/login.css">
+  </head>
+  <body>
+    <main class="card">
+      <p class="eyebrow">Protected access</p>
+      <h1>Home cameras</h1>
+      <p class="error" role="alert">The username or password was incorrect.</p>
+      <form method="post" action="/login">
+        <label for="username">Username</label>
+        <input id="username" name="username" autocomplete="username" required autofocus>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button type="submit">Sign in</button>
+      </form>
+    </main>
+  </body>
+</html>

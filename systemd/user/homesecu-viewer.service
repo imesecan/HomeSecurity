@@ -1,0 +1,13 @@
+[Unit]
+Description=HomeSecu viewer (PM2)
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+Environment=PM2_HOME=%h/.pm2
+ExecStart=%h/homesecu/node_modules/.bin/pm2 resurrect
+ExecReload=%h/homesecu/node_modules/.bin/pm2 reload all
+ExecStop=%h/homesecu/node_modules/.bin/pm2 kill
+
+[Install]
+WantedBy=default.target

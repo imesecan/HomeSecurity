@@ -1,0 +1,10 @@
+[Unit]
+Description=Home security daily maintenance jobs
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/homesecu
+EnvironmentFile=%h/homesecu/.env
+ExecStart=%h/homesecu/scripts/daily-jobs.sh
+NoNewPrivileges=true
+PrivateTmp=true
